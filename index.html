@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agentic AI in Education — Hypothesis Framework</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F5F2EC;
+    --bg2: #EDEAE1;
+    --bg3: #E4E0D5;
+    --ink: #1A1916;
+    --ink2: #4A4840;
+    --ink3: #7A7870;
+    --accent: #2B5F3E;
+    --accent2: #1D3F29;
+    --accent-light: #D6EAE0;
+    --red: #C0392B;
+    --red-light: #FAEAE8;
+    --amber: #A0522D;
+    --amber-light: #FBF0E6;
+    --green: #2B5F3E;
+    --green-light: #D6EAE0;
+    --blue: #1A3A5C;
+    --blue-light: #E0EAF4;
+    --purple: #4A3880;
+    --purple-light: #EAE6F8;
+    --teal: #1B5E5A;
+    --teal-light: #D8EEEC;
+    --gray-light: #F0EDE7;
+    --border: rgba(26,25,22,0.12);
+    --border2: rgba(26,25,22,0.22);
+    --radius: 10px;
+    --radius-lg: 16px;
+    --shadow: 0 2px 12px rgba(26,25,22,0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    font-size: 15px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--accent2);
+    color: #fff;
+    padding: 64px 40px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(255,255,255,0.03) 40px, rgba(255,255,255,0.03) 41px),
+      repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(255,255,255,0.03) 40px, rgba(255,255,255,0.03) 41px);
+  }
+  .hero-inner { max-width: 900px; margin: 0 auto; position: relative; }
+  .hero-tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 999px;
+    padding: 4px 14px;
+    margin-bottom: 24px;
+    color: rgba(255,255,255,0.9);
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    line-height: 1.15;
+    margin-bottom: 16px;
+    font-weight: 400;
+  }
+  .hero h1 em { font-style: italic; color: #8FC9A9; }
+  .hero-sub {
+    font-size: 16px;
+    color: rgba(255,255,255,0.72);
+    max-width: 580px;
+    line-height: 1.7;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 32px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+  }
+  .hero-stat { display: flex; flex-direction: column; gap: 2px; }
+  .hero-stat-num { font-family: 'DM Serif Display', serif; font-size: 28px; color: #8FC9A9; }
+  .hero-stat-label { font-size: 12px; color: rgba(255,255,255,0.55); letter-spacing: .5px; }
+
+  /* ── NAV ── */
+  .nav-strip {
+    background: var(--accent);
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .nav-strip a {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    padding: 14px 22px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background .2s, color .2s;
+    border-right: 1px solid rgba(255,255,255,0.1);
+  }
+  .nav-strip a:hover { background: rgba(255,255,255,0.1); color: #fff; }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+  .section { padding: 56px 0 0; }
+  .section:last-child { padding-bottom: 72px; }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 28px;
+    padding-bottom: 14px;
+    border-bottom: 1.5px solid var(--border2);
+  }
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    background: var(--accent-light);
+    border: 1px solid rgba(43,95,62,0.2);
+    border-radius: 999px;
+    padding: 3px 12px;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+  }
+  .card-sm {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+  }
+
+  /* ── BADGES ── */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+  .b-red    { background: var(--red-light);    color: var(--red);    border: 1px solid rgba(192,57,43,.18); }
+  .b-green  { background: var(--green-light);  color: var(--green);  border: 1px solid rgba(43,95,62,.18); }
+  .b-amber  { background: var(--amber-light);  color: var(--amber);  border: 1px solid rgba(160,82,45,.18); }
+  .b-purple { background: var(--purple-light); color: var(--purple); border: 1px solid rgba(74,56,128,.18); }
+  .b-teal   { background: var(--teal-light);   color: var(--teal);   border: 1px solid rgba(27,94,90,.18); }
+  .b-blue   { background: var(--blue-light);   color: var(--blue);   border: 1px solid rgba(26,58,92,.18); }
+  .b-gray   { background: var(--gray-light);   color: var(--ink2);   border: 1px solid var(--border2); }
+
+  /* ── HYPOTHESIS BLOCKS ── */
+  .hyp-original {
+    background: #FFF8F7;
+    border-left: 3px solid var(--red);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 12px 16px;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 14px;
+    color: var(--ink2);
+  }
+  .hyp-fixed {
+    background: #F4FAF6;
+    border-left: 3px solid var(--green);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 12px 16px;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 10px;
+    color: var(--ink);
+  }
+  .hyp-null {
+    background: var(--bg2);
+    border-left: 3px solid var(--ink3);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 12px 16px;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 10px;
+    color: var(--ink2);
+  }
+  .hyp-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+  .label-orig  { color: var(--red); }
+  .label-fixed { color: var(--green); }
+  .label-null  { color: var(--ink3); }
+
+  /* ── MISTAKES ── */
+  .mistake-list { margin: 10px 0 14px; display: flex; flex-direction: column; gap: 8px; }
+  .mistake-item { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; line-height: 1.6; color: var(--ink2); }
+  .mistake-icon { color: var(--red); font-size: 15px; flex-shrink: 0; margin-top: 2px; }
+  .mistake-item strong { color: var(--ink); }
+
+  /* ── VAR GRID ── */
+  .var-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 14px 0 10px; }
+  .var-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+  }
+  .var-box-label { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--ink3); letter-spacing: .5px; margin-bottom: 4px; text-transform: uppercase; }
+  .var-box-val { font-size: 13px; color: var(--ink); font-weight: 600; line-height: 1.4; }
+
+  /* ── TEST PILLS ── */
+  .test-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+  .test-pill {
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: 999px;
+    padding: 5px 13px;
+    font-size: 12px;
+    color: var(--ink2);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: .2px;
+  }
+
+  /* ── RULE CARDS (green rule boxes) ── */
+  .rule-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .rule-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--ink2);
+    background: var(--bg2);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+  }
+  .rule-icon { color: var(--green); font-size: 14px; flex-shrink: 0; margin-top: 2px; }
+
+  /* ── IF-THEN ARROW DISPLAY ── */
+  .ifthen-flow {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    margin: 14px 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .ifthen-block {
+    flex: 1;
+    padding: 14px 16px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .ifthen-if   { background: #EEF2F8; border-right: 1px solid var(--border); }
+  .ifthen-then { background: #EEF6F1; }
+  .ifthen-block-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 5px;
+  }
+  .ifthen-if .ifthen-block-label   { color: var(--blue); }
+  .ifthen-then .ifthen-block-label { color: var(--green); }
+  .ifthen-arrow {
+    display: flex;
+    align-items: center;
+    background: var(--bg3);
+    padding: 0 10px;
+    color: var(--ink3);
+    font-size: 18px;
+  }
+
+  /* ── SUMMARY TABLE ── */
+  .summary-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .summary-table thead th {
+    background: var(--accent2);
+    color: rgba(255,255,255,0.85);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 12px 14px;
+    text-align: left;
+    font-weight: 500;
+  }
+  .summary-table tbody tr:nth-child(even) { background: var(--bg2); }
+  .summary-table tbody tr:nth-child(odd)  { background: #fff; }
+  .summary-table tbody td { padding: 11px 14px; border-bottom: 1px solid var(--border); color: var(--ink2); vertical-align: top; line-height: 1.5; }
+  .summary-table tbody tr:last-child td { border-bottom: none; }
+  .tick { color: var(--green); }
+  .cross { color: var(--red); }
+
+  /* ── DIVIDER ── */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+
+  /* ── H-CARD (hypothesis number card) ── */
+  .h-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .h-card-id {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--accent2);
+    font-weight: 400;
+  }
+  .mistake-count {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    background: var(--red-light);
+    color: var(--red);
+    border: 1px solid rgba(192,57,43,.2);
+    border-radius: 999px;
+    padding: 4px 12px;
+  }
+
+  /* ── KEY RULES BOX ── */
+  .key-rules {
+    background: var(--accent2);
+    color: #fff;
+    border-radius: var(--radius-lg);
+    padding: 28px 32px;
+    margin-bottom: 28px;
+  }
+  .key-rules h3 { font-family: 'DM Serif Display', serif; font-size: 20px; font-weight: 400; margin-bottom: 18px; color: #fff; }
+  .key-rules-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .kr-item {
+    display: flex; gap: 10px; align-items: flex-start;
+    font-size: 13px; color: rgba(255,255,255,0.8); line-height: 1.5;
+  }
+  .kr-dot { width: 6px; height: 6px; border-radius: 50%; background: #8FC9A9; flex-shrink: 0; margin-top: 5px; }
+  .kr-item strong { color: #fff; }
+
+  /* ── BONFERRONI BOX ── */
+  .bonf-box {
+    background: var(--purple-light);
+    border: 1px solid rgba(74,56,128,.2);
+    border-radius: var(--radius-lg);
+    padding: 22px 26px;
+    margin-top: 24px;
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+  }
+  .bonf-icon { font-size: 28px; color: var(--purple); flex-shrink: 0; margin-top: 2px; }
+  .bonf-title { font-family: 'DM Serif Display', serif; font-size: 17px; color: var(--purple); margin-bottom: 6px; font-weight: 400; }
+  .bonf-text { font-size: 13.5px; color: var(--ink2); line-height: 1.6; }
+  .bonf-formula {
+    font-family: 'DM Mono', monospace;
+    background: rgba(74,56,128,.1);
+    color: var(--purple);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 13px;
+    display: inline-block;
+    margin-top: 8px;
+  }
+
+  /* ── MAIN HYPOTHESIS BLOCK ── */
+  .main-hyp-block {
+    background: var(--accent2);
+    border-radius: var(--radius-lg);
+    padding: 28px 32px;
+    color: #fff;
+    margin-bottom: 20px;
+  }
+  .main-hyp-block .hyp-fixed {
+    background: rgba(255,255,255,0.12);
+    border-left-color: #8FC9A9;
+    color: rgba(255,255,255,0.92);
+  }
+  .main-hyp-block .hyp-null {
+    background: rgba(255,255,255,0.07);
+    border-left-color: rgba(255,255,255,0.3);
+    color: rgba(255,255,255,0.65);
+  }
+  .main-hyp-block .hyp-label.label-fixed { color: #8FC9A9; }
+  .main-hyp-block .hyp-label.label-null  { color: rgba(255,255,255,0.4); }
+  .main-hyp-block .var-box { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.15); }
+  .main-hyp-block .var-box-label { color: rgba(255,255,255,0.5); }
+  .main-hyp-block .var-box-val { color: #fff; }
+  .main-hyp-block .test-pill { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); color: rgba(255,255,255,0.8); }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 28px 24px;
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: .5px;
+  }
+  .footer strong { color: rgba(255,255,255,0.8); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .hero { padding: 40px 20px 36px; }
+    .container { padding: 0 16px; }
+    .card { padding: 18px 18px; }
+    .rule-row { grid-template-columns: 1fr; }
+    .key-rules-grid { grid-template-columns: 1fr; }
+    .ifthen-flow { flex-direction: column; }
+    .ifthen-arrow { display: none; }
+    .summary-table { font-size: 12px; }
+    .summary-table thead th, .summary-table tbody td { padding: 9px 10px; }
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    .nav-strip { display: none; }
+    .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+    .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Research Methods · Hypothesis Framework</div>
+    <h1>Agentic AI<br>in <em>Personalized Education</em></h1>
+    <p class="hero-sub">A complete hypothesis framework — main hypothesis, sub-hypotheses, and if–then hypotheses — with variables identified, mistakes corrected, and statistical tests specified.</p>
+    <div class="hero-meta">
+      <div class="hero-stat"><span class="hero-stat-num">3</span><span class="hero-stat-label">Hypothesis levels</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">11</span><span class="hero-stat-label">Mistakes corrected</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">13</span><span class="hero-stat-label">Corrected hypotheses</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">6</span><span class="hero-stat-label">Statistical tests used</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="nav-strip" aria-label="Section navigation">
+  <a href="#main">01 · Main Hypothesis</a>
+  <a href="#sub">02 · Sub-Hypotheses</a>
+  <a href="#ifthen">03 · If–Then Hypotheses</a>
+  <a href="#rules">04 · Rules &amp; Tests</a>
+  <a href="#summary">05 · Summary Table</a>
+</nav>
+
+<!-- ══════════════════════════════ SECTION 1 ══════════════════════════════ -->
+<section id="main" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Main Hypothesis (H1)</h2>
+    </div>
+
+    <!-- Original -->
+    <div class="card" style="border-left: 3px solid var(--red);">
+      <div class="badge b-red">⚠ Original — as submitted</div>
+      <div class="hyp-original">
+        H1: The use of Agentic AI for personalized education leads to significantly improved learner outcomes compared to traditional instructional methods.
+      </div>
+      <div class="mistake-list">
+        <div class="mistake-item"><span class="mistake-icon">✕</span><span><strong>DV "learner outcomes" is unmeasured:</strong> This is a vague construct. Without specifying an instrument (e.g., post-test score %), the hypothesis cannot be statistically tested.</span></div>
+        <div class="mistake-item"><span class="mistake-icon">✕</span><span><strong>No timeframe:</strong> "Leads to" has no temporal boundary — after one lesson? One semester? A measurement point must be stated.</span></div>
+        <div class="mistake-item"><span class="mistake-icon">✕</span><span><strong>No null hypothesis stated:</strong> Every research hypothesis requires a corresponding H0 that statistical tests either reject or fail to reject.</span></div>
+      </div>
+    </div>
+
+    <!-- Corrected -->
+    <div class="main-hyp-block">
+      <div class="badge b-green">✓ Corrected — declarative, measurable, one DV</div>
+
+      <div class="ifthen-flow" style="margin-bottom: 18px; background: rgba(255,255,255,0.08);">
+        <div class="ifthen-block ifthen-if" style="background: rgba(26,58,92,0.4);">
+          <div class="ifthen-block-label" style="color:#8FC9A9">If (condition)</div>
+          Instructional method = Agentic AI personalized instruction vs. traditional instruction
+        </div>
+        <div class="ifthen-arrow" style="background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.4);">→</div>
+        <div class="ifthen-block ifthen-then" style="background: rgba(43,95,62,0.35);">
+          <div class="ifthen-block-label" style="color:#8FC9A9">Then (outcome)</div>
+          Academic achievement scores will be significantly higher in the Agentic AI group
+        </div>
+      </div>
+
+      <div class="hyp-label label-fixed">Corrected H1 (declarative)</div>
+      <div class="hyp-fixed">
+        If learners are taught using Agentic AI-powered personalized instruction, then their academic achievement scores (post-test % on a standardised curriculum assessment) will be significantly higher compared to learners taught through traditional instructional methods, at the end of an 8-week intervention, because Agentic AI adapts content, pacing, and feedback in real time to individual needs.
+      </div>
+
+      <div class="hyp-label label-null">Null Hypothesis H0</div>
+      <div class="hyp-null">
+        There is no significant difference in academic achievement scores (post-test %) between learners taught using Agentic AI and those taught using traditional instructional methods.
+      </div>
+
+      <div class="var-grid">
+        <div class="var-box"><div class="var-box-label">IV — Categorical</div><div class="var-box-val">Instructional method (2 levels: Agentic AI vs. Traditional)</div></div>
+        <div class="var-box"><div class="var-box-label">DV — Continuous / Ratio</div><div class="var-box-val">Post-test score (0–100%)</div></div>
+        <div class="var-box"><div class="var-box-label">Timeframe</div><div class="var-box-val">End of 8-week intervention</div></div>
+        <div class="var-box"><div class="var-box-label">Instrument</div><div class="var-box-val">Standardised curriculum-aligned post-test</div></div>
+      </div>
+
+      <div class="test-row">
+        <span class="test-pill">Independent samples t-test</span>
+        <span class="test-pill">Shapiro–Wilk (normality)</span>
+        <span class="test-pill">Levene's test (equal variance)</span>
+        <span class="test-pill">Cohen's d (effect size)</span>
+        <span class="test-pill">ANCOVA (if pre-test available)</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════ SECTION 2 ══════════════════════════════ -->
+<section id="sub" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Sub-Hypotheses (H1a – H1d)</h2>
+    </div>
+
+    <!-- H1a -->
+    <div class="card">
+      <div class="h-card-header">
+        <span class="h-card-id">H1a — Academic Performance</span>
+        <span class="mistake-count">2 mistakes</span>
+      </div>
+      <div class="badge b-red">Original</div>
+      <div class="hyp-original">Students guided by Agentic AI agents will demonstrate higher academic performance than those receiving standard instruction.</div>
+      <div class="mistake-list">
+        <div class="mistake-item"><span class="mistake-icon">✕</span><span><strong>DV undefined:</strong> "Academic performance" is a construct, not a measurement. Must specify the instrument and unit (e.g., post-test score %).</span></div>
+        <div class="mistake-item"><span class="mistake-icon">✕</span><span><strong>No timeframe:</strong> "Will demonstrate" has no measurement point. Specify when (e.g., end of 8 weeks).</span></div>
+      </div>
+      <div class="badge b-green">Corrected</div>
+      <div class="hyp-fixed">Students guided by Agentic AI agents will achieve significantly higher post-test scores (%) on a standardised curriculum assessment at the end of an 8-week intervention compared to students receiving standard instruction.</div>
+      <div class="hyp-label label-null">H0a</div>
+      <div class="hyp-null">There will be no significant difference in post-test scores between the Agentic AI and standard instruction groups.</div>
+      <div class="var-grid">
+        <div class="var-box"><div class="var-box-label">IV</div><div class="var-box-val">Instructional method (categorical, 2 levels)</div></div>
+        <div class="var-box"><div class="var-box-label">DV</div><div class="var-box-val">Post-test score (0–100%, ratio)</div></div>
+        <div class="var-box"><div class="var-box-label">Timeframe</div><div class="var-box-val">End of week 8</div></div>
+      </div>
+      <div class="test-row">
+        <span class="test-pill">Independent t-test</span>
+        <span class="test-pill">Shapiro–Wilk</span>
+        <span class="test-pill">Cohen's d</span>
+      </div>
+    </div>
+
+    <!-- H1b -->
+    <div class="card">
+      <div class="h-card-header">
+        <span class="h-card-id">H1b — Learner Engagement</span>
+        <span class="mistake-count">3 mistakes</span>
+      </div>
+      <div class="badge b-red">Original</div>
+      <div class="hyp-original">Agentic AI will enhance learner engagement by providing timely, personalized feedback and adaptive challenges.</div>
+      <div class="mistake-list">
+        <div class="mistake-item"><span class="mistake-icon">✕</span><span><strong>DV not operationally defined:</strong> "Learner engagement" must be measured by a validated instrument (e.g., Student Engagement Instrument — SEI).</span></div>
+        <div class="mistake-item"><span class="mistake-icon">✕</span><span><strong>Mechanism embedded in hypothesis:</strong> "By providing timely, personalized feedback…" is a rationale, not part of the testable prediction. Remove it from the hypothesis statement.</span></div>
+        <div class="mistake-item"><span class="mistake-icon">✕</span><span><strong>No comparison group:</strong> "Will enhance" compared to what? Both conditions must be named.</span></div>
+      </div>
+      <div class="badge b-green">Corrected</div>
+      <div class="hyp-fixed">Learners in the Agentic AI group will score significantly higher on the Student Engagement Instrument (SEI) at week 8 compared to learners in the traditional instruction group.</div>
+      <div class="hyp-label label-null">H0b</div>
+      <div class="hyp-null">There will be no significant difference in SEI scores between the Agentic AI group and the traditional instruction group at week 8.</div>
+      <div class="var-grid">
+        <div class="var-box"><div class="var-box-label">IV</div><div class="var-box-val">Instructional method (categorical, 2 levels)</div></div>
+        <div class="var-box"><div class="var-box-label">DV</div><div class="var-box-val">SEI score (validated engagement scale)</div></div>
+        <div class="var-box"><div class="var-box-label">Timeframe</div><div class="var-box-val">End of week 8</div></div>
+      </div>
+      <div class="test-row">
+        <span class="test-pill">Independent t-test or Mann–Whitney U</span>
+        <span class="test-pill">Cohen's d or rank-biserial r</span>
+      </div>
+    </div>
+
+    <!-- H1c -->
+    <div class="card">
+      <div class="h-card-header">
+        <span class="h-card-id">H1c — Self-Regulation &amp; Autonomy</span>
+        <span class="mistake-count" style="background:#FBF0E6;color:var(--amber);border:1px solid rgba(160,82,45,.2)">3 critical mistakes</span>
+      </div>
+      <div class="badge b-red">Original</div>
+      <div class="hyp-original">Learners supported by Agentic AI agents will show greater self-regulation and learning autonomy over time.</div>
+      <div class="mistake-list">
+        <div class="mistake-item"><span class="mistake-icon">✕</span><span><strong>Two DVs in one hypothesis:</strong> "Self-regulation" AND "learning autonomy" are two separate constructs requiring two separate hypotheses and tests.</span></div>
+        <div class="mistake-item"><span class="mistake-icon">✕</span><span><strong>Both DVs unmeasured:</strong> Self-regulation → MSLQ subscale; Autonomy → Learner Autonomy Profile (LAP). Neither is named.</span></div>
+        <div class="mistake-item"><span class="mistake-icon">✕</span><span><strong>"Over time" is not a timeframe:</strong> Implies repeated measures but gives no measurement schedule. Cannot determine study design or statistical test without specific time points.</span></div>
+      </div>
+      <div class="badge b-green">Split into H1c-i and H1c-ii</div>
+      <div class="hyp-fixed"><strong>H1c-i:</strong> Learners in the Agentic AI group will score significantly higher on the MSLQ self-regulation subscale at weeks 4 and 8 compared to learners in the traditional instruction group.</div>
+      <div class="hyp-fixed"><strong>H1c-ii:</strong> Learners in the Agentic AI group will score significantly higher on the Learner Autonomy Profile (LAP) scale at week 8 compared to learners in the traditional instruction group.</div>
+      <div class="hyp-label label-null">H0c-i / H0c-ii</div>
+      <div class="hyp-null">H0c-i: No significant difference in MSLQ self-regulation scores across time points between groups.<br>H0c-ii: No significant difference in LAP autonomy scores between groups at week 8.</div>
+      <div class="var-grid">
+        <div class="var-box"><div class="var-box-label">IV</div><div class="var-box-val">Instructional method (categorical)</div></div>
+        <div class="var-box"><div class="var-box-label">DV-i</div><div class="var-box-val">MSLQ self-regulation score</div></div>
+        <div class="var-box"><div class="var-box-label">DV-ii</div><div class="var-box-val">LAP autonomy score</div></div>
+        <div class="var-box"><div class="var-box-label">Time points</div><div class="var-box-val">Weeks 4 and 8</div></div>
+      </div>
+      <div class="test-row">
+        <span class="test-pill">Mixed ANOVA — H1c-i (2 groups × 2 time points)</span>
+        <span class="test-pill">Independent t-test — H1c-ii</span>
+        <span class="test-pill">Bonferroni correction</span>
+      </div>
+    </div>
+
+    <!-- H1d -->
+    <div class="card">
+      <div class="h-card-header">
+        <span class="h-card-id">H1d — Performance Gap Reduction</span>
+        <span class="mistake-count">2 mistakes</span>
+      </div>
+      <div class="badge b-red">Original</div>
+      <div class="hyp-original">Agentic AI will reduce the performance gap among learners with varied baseline competencies.</div>
+      <div class="mistake-list">
+        <div class="mistake-item"><span class="mistake-icon">✕</span><span><strong>"Performance gap" not defined:</strong> Must specify how it is measured — e.g., the difference in post-test scores between low- and high-baseline learner groups.</span></div>
+        <div class="mistake-item"><span class="mistake-icon">✕</span><span><strong>Baseline competency not categorised:</strong> "Varied" is imprecise. Must define discrete groups (e.g., low / high based on pre-test tertiles) for statistical testing.</span></div>
+      </div>
+      <div class="badge b-green">Corrected</div>
+      <div class="hyp-fixed">The difference in post-test scores between low-baseline and high-baseline learners (defined by pre-test score tertiles) will be significantly smaller in the Agentic AI group than in the traditional instruction group, indicating a reduction in the performance gap.</div>
+      <div class="hyp-label label-null">H0d</div>
+      <div class="hyp-null">The performance gap (difference in post-test scores between low- and high-baseline learners) will not differ significantly between the Agentic AI and traditional instruction groups.</div>
+      <div class="var-grid">
+        <div class="var-box"><div class="var-box-label">IV-1</div><div class="var-box-val">Instructional method (2 levels)</div></div>
+        <div class="var-box"><div class="var-box-label">IV-2</div><div class="var-box-val">Baseline competency (low / high)</div></div>
+        <div class="var-box"><div class="var-box-label">DV</div><div class="var-box-val">Post-test score (0–100%)</div></div>
+      </div>
+      <div class="test-row">
+        <span class="test-pill">Two-way ANOVA (method × baseline group)</span>
+        <span class="test-pill">Interaction term</span>
+        <span class="test-pill">Eta-squared η² (effect size)</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════ SECTION 3 ══════════════════════════════ -->
+<section id="ifthen" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">If–Then Hypotheses</h2>
+    </div>
+
+    <!-- Rules reminder -->
+    <div class="key-rules" style="margin-bottom:28px">
+      <h3>Rules of a valid If–Then hypothesis</h3>
+      <div class="key-rules-grid">
+        <div class="kr-item"><div class="kr-dot"></div><span><strong>One IV in the IF clause</strong> — the manipulated condition only</span></div>
+        <div class="kr-item"><div class="kr-dot"></div><span><strong>One DV in the THEN clause</strong> — single, measurable outcome</span></div>
+        <div class="kr-item"><div class="kr-dot"></div><span><strong>Comparison group stated</strong> — "compared to…" must appear</span></div>
+        <div class="kr-item"><div class="kr-dot"></div><span><strong>DV operationally defined</strong> — named instrument + unit</span></div>
+        <div class="kr-item"><div class="kr-dot"></div><span><strong>Timeframe specified</strong> — when will it be measured?</span></div>
+        <div class="kr-item"><div class="kr-dot"></div><span><strong>Direction stated</strong> — "higher", "lower", "greater"</span></div>
+      </div>
+    </div>
+
+    <!-- If-Then 1 -->
+    <div class="card">
+      <div class="h-card-header">
+        <span class="h-card-id">If–Then 1 — Accuracy &amp; Time-on-Task</span>
+        <span class="mistake-count">3 mistakes</span>
+      </div>
+      <div class="badge b-red">Original</div>
+      <div class="hyp-original">If Agentic AI agents personalize the learning path based on real-time performance, then learners will complete tasks with higher accuracy and in less time.</div>
+      <div class="mistake-list">
+        <div class="mistake-item"><span class="mistake-icon">✕</span><span><strong>Two DVs in THEN clause:</strong> "Higher accuracy" AND "less time" are two separate DVs. Must be split into two hypotheses, each with its own test.</span></div>
+        <div class="mistake-item"><span class="mistake-icon">✕</span><span><strong>Neither DV operationally defined:</strong> "Accuracy" must specify — % correct on what? "Time" must specify — system-logged minutes per module.</span></div>
+        <div class="mistake-item"><span class="mistake-icon">✕</span><span><strong>No comparison group or timeframe:</strong> No mention of "compared to standard instruction" and no measurement window stated.</span></div>
+      </div>
+
+      <div class="badge b-green">Corrected — split into 1a and 1b</div>
+
+      <div class="ifthen-flow">
+        <div class="ifthen-block ifthen-if"><div class="ifthen-block-label">If (IV)</div>Learners are taught using Agentic AI that personalizes the learning path based on real-time performance data</div>
+        <div class="ifthen-arrow">→</div>
+        <div class="ifthen-block ifthen-then"><div class="ifthen-block-label">Then (DV 1a)</div>They will achieve significantly higher task accuracy scores (% correct on weekly formative quizzes) at end of 6 weeks compared to standard instruction</div>
+      </div>
+      <div class="ifthen-flow" style="margin-top:8px">
+        <div class="ifthen-block ifthen-if"><div class="ifthen-block-label">If (IV — same)</div>Learners are taught using Agentic AI that personalizes the learning path based on real-time performance data</div>
+        <div class="ifthen-arrow">→</div>
+        <div class="ifthen-block ifthen-then"><div class="ifthen-block-label">Then (DV 1b)</div>They will spend significantly less time-on-task (system-logged minutes per module) to reach mastery at end of 6 weeks compared to standard instruction</div>
+      </div>
+
+      <div class="hyp-label label-null" style="margin-top:12px">H0 (1a) &amp; H0 (1b)</div>
+      <div class="hyp-null">H0(1a): No significant difference in task accuracy scores between groups.<br>H0(1b): No significant difference in time-on-task between groups.</div>
+      <div class="var-grid">
+        <div class="var-box"><div class="var-box-label">IV (both)</div><div class="var-box-val">Instructional method (Agentic AI vs. Standard)</div></div>
+        <div class="var-box"><div class="var-box-label">DV-1a</div><div class="var-box-val">Task accuracy — % correct on formative quizzes</div></div>
+        <div class="var-box"><div class="var-box-label">DV-1b</div><div class="var-box-val">Time-on-task — system-logged minutes/module</div></div>
+        <div class="var-box"><div class="var-box-label">Timeframe</div><div class="var-box-val">End of 6-week intervention</div></div>
+      </div>
+      <div class="test-row">
+        <span class="test-pill">Independent t-test (each DV separately)</span>
+        <span class="test-pill">Cohen's d</span>
+        <span class="test-pill">Bonferroni correction (2 tests)</span>
+      </div>
+    </div>
+
+    <!-- If-Then 2 -->
+    <div class="card">
+      <div class="h-card-header">
+        <span class="h-card-id">If–Then 2 — Motivation &amp; Persistence</span>
+        <span class="mistake-count">3 mistakes</span>
+      </div>
+      <div class="badge b-red">Original</div>
+      <div class="hyp-original">If autonomous AI agents provide formative feedback and goal-setting, then learner motivation and persistence will increase.</div>
+      <div class="mistake-list">
+        <div class="mistake-item"><span class="mistake-icon">✕</span><span><strong>Two DVs again:</strong> "Motivation" AND "persistence" are separate constructs measured by different instruments — must be separated.</span></div>
+        <div class="mistake-item"><span class="mistake-icon">✕</span><span><strong>Two conditions in the IF clause:</strong> "Formative feedback" AND "goal-setting" are two interventions. Combining them confounds the IV — you cannot identify which caused the effect.</span></div>
+        <div class="mistake-item"><span class="mistake-icon">✕</span><span><strong>Both DVs unmeasured, no comparison group, no timeframe.</strong></span></div>
+      </div>
+
+      <div class="badge b-green">Corrected — split into 2a and 2b</div>
+
+      <div class="ifthen-flow">
+        <div class="ifthen-block ifthen-if"><div class="ifthen-block-label">If (IV)</div>Learners receive Agentic AI instruction integrating formative feedback and goal-setting support</div>
+        <div class="ifthen-arrow">→</div>
+        <div class="ifthen-block ifthen-then"><div class="ifthen-block-label">Then (DV 2a)</div>They will score significantly higher on the Intrinsic Motivation Inventory (IMI) at week 8 vs. traditional instruction group</div>
+      </div>
+      <div class="ifthen-flow" style="margin-top:8px">
+        <div class="ifthen-block ifthen-if"><div class="ifthen-block-label">If (IV — same)</div>Learners receive Agentic AI instruction integrating formative feedback and goal-setting support</div>
+        <div class="ifthen-arrow">→</div>
+        <div class="ifthen-block ifthen-then"><div class="ifthen-block-label">Then (DV 2b)</div>They will demonstrate a significantly higher task completion rate (% modules completed) over 8 weeks vs. traditional instruction group</div>
+      </div>
+
+      <div class="hyp-label label-null" style="margin-top:12px">H0 (2a) &amp; H0 (2b)</div>
+      <div class="hyp-null">H0(2a): No significant difference in IMI motivation scores between groups.<br>H0(2b): No significant difference in task completion rates between groups.</div>
+      <div class="var-grid">
+        <div class="var-box"><div class="var-box-label">IV</div><div class="var-box-val">Agentic AI (feedback + goal-setting) vs. Traditional</div></div>
+        <div class="var-box"><div class="var-box-label">DV-2a</div><div class="var-box-val">IMI motivation score (validated Likert)</div></div>
+        <div class="var-box"><div class="var-box-label">DV-2b</div><div class="var-box-val">Task completion rate — % modules completed</div></div>
+        <div class="var-box"><div class="var-box-label">Timeframe</div><div class="var-box-val">End of week 8</div></div>
+      </div>
+      <div class="test-row">
+        <span class="test-pill">Independent t-test (2a)</span>
+        <span class="test-pill">Mann–Whitney U (2b if non-normal)</span>
+        <span class="test-pill">Cohen's d</span>
+      </div>
+    </div>
+
+    <!-- If-Then 3 -->
+    <div class="card">
+      <div class="h-card-header">
+        <span class="h-card-id">If–Then 3 — Satisfaction &amp; Confidence</span>
+        <span class="mistake-count">2 mistakes</span>
+      </div>
+      <div class="badge b-red">Original</div>
+      <div class="hyp-original">If learners interact with Agentic AI that simulates human tutoring behavior, then their perceived satisfaction and learning confidence will improve.</div>
+      <div class="mistake-list">
+        <div class="mistake-item"><span class="mistake-icon">✕</span><span><strong>Two DVs again:</strong> "Perceived satisfaction" and "learning confidence" are separate constructs requiring separate instruments (SSS and GSE respectively).</span></div>
+        <div class="mistake-item"><span class="mistake-icon">✕</span><span><strong>No comparison group or timeframe:</strong> "Will improve" compared to what? Implies a pre-post design but names no measurement points or control condition.</span></div>
+      </div>
+
+      <div class="badge b-green">Corrected — split into 3a and 3b</div>
+
+      <div class="ifthen-flow">
+        <div class="ifthen-block ifthen-if"><div class="ifthen-block-label">If (IV)</div>Learners interact with Agentic AI simulating human tutoring behaviour</div>
+        <div class="ifthen-arrow">→</div>
+        <div class="ifthen-block ifthen-then"><div class="ifthen-block-label">Then (DV 3a)</div>They will report significantly higher scores on the Student Satisfaction Survey (SSS) at end of 8 weeks vs. standard instruction group</div>
+      </div>
+      <div class="ifthen-flow" style="margin-top:8px">
+        <div class="ifthen-block ifthen-if"><div class="ifthen-block-label">If (IV — same)</div>Learners interact with Agentic AI simulating human tutoring behaviour</div>
+        <div class="ifthen-arrow">→</div>
+        <div class="ifthen-block ifthen-then"><div class="ifthen-block-label">Then (DV 3b)</div>They will score significantly higher on the General Self-Efficacy Scale (GSE) post-intervention vs. their pre-intervention baseline and vs. the standard instruction group</div>
+      </div>
+
+      <div class="hyp-label label-null" style="margin-top:12px">H0 (3a) &amp; H0 (3b)</div>
+      <div class="hyp-null">H0(3a): No significant difference in SSS satisfaction scores between groups.<br>H0(3b): No significant difference in GSE scores pre-to-post or between groups.</div>
+      <div class="var-grid">
+        <div class="var-box"><div class="var-box-label">IV</div><div class="var-box-val">Agentic AI (tutor simulation) vs. Standard</div></div>
+        <div class="var-box"><div class="var-box-label">DV-3a</div><div class="var-box-val">SSS satisfaction score</div></div>
+        <div class="var-box"><div class="var-box-label">DV-3b</div><div class="var-box-val">GSE self-efficacy score (pre &amp; post)</div></div>
+        <div class="var-box"><div class="var-box-label">Design note</div><div class="var-box-val">3b requires pre-test baseline before intervention</div></div>
+      </div>
+      <div class="test-row">
+        <span class="test-pill">Independent t-test (3a)</span>
+        <span class="test-pill">Mixed ANOVA — 2 groups × 2 time points (3b)</span>
+        <span class="test-pill">Paired t-test (within-group pre-post)</span>
+        <span class="test-pill">Cohen's d / η²</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════ SECTION 4 ══════════════════════════════ -->
+<section id="rules" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Statistical Test Selection Rules</h2>
+    </div>
+
+    <div class="card">
+      <div class="badge b-teal">Test decision flow</div>
+      <div style="font-size:14px;color:var(--ink2);line-height:1.9;margin-bottom:16px">
+        Before running any test, always verify assumptions in this order:
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;gap:14px;align-items:flex-start;background:var(--bg2);border-radius:var(--radius);padding:14px 16px">
+          <span style="font-family:'DM Mono',monospace;font-size:11px;background:var(--teal-light);color:var(--teal);border-radius:999px;padding:3px 10px;flex-shrink:0;margin-top:1px">Step 1</span>
+          <span style="font-size:13.5px;color:var(--ink2)"><strong>Shapiro–Wilk test</strong> — checks normality of DV scores in each group. Required before choosing parametric vs. non-parametric test.</span>
+        </div>
+        <div style="display:flex;gap:14px;align-items:flex-start;background:var(--bg2);border-radius:var(--radius);padding:14px 16px">
+          <span style="font-family:'DM Mono',monospace;font-size:11px;background:var(--teal-light);color:var(--teal);border-radius:999px;padding:3px 10px;flex-shrink:0;margin-top:1px">Step 2</span>
+          <span style="font-size:13.5px;color:var(--ink2)"><strong>Levene's test</strong> — checks equality of variances between groups. If violated, use Welch's t-test instead of standard t-test.</span>
+        </div>
+        <div style="display:flex;gap:14px;align-items:flex-start;background:var(--bg2);border-radius:var(--radius);padding:14px 16px">
+          <span style="font-family:'DM Mono',monospace;font-size:11px;background:var(--teal-light);color:var(--teal);border-radius:999px;padding:3px 10px;flex-shrink:0;margin-top:1px">Step 3</span>
+          <span style="font-size:13.5px;color:var(--ink2)"><strong>Select test:</strong> Normal + equal variance → Independent t-test &nbsp;|&nbsp; Normal + unequal variance → Welch's t-test &nbsp;|&nbsp; Non-normal → Mann–Whitney U &nbsp;|&nbsp; Pre-test available → ANCOVA &nbsp;|&nbsp; 2 groups × 2+ time points → Mixed ANOVA</span>
+        </div>
+        <div style="display:flex;gap:14px;align-items:flex-start;background:var(--bg2);border-radius:var(--radius);padding:14px 16px">
+          <span style="font-family:'DM Mono',monospace;font-size:11px;background:var(--teal-light);color:var(--teal);border-radius:999px;padding:3px 10px;flex-shrink:0;margin-top:1px">Step 4</span>
+          <span style="font-size:13.5px;color:var(--ink2)"><strong>Effect size:</strong> Cohen's d for t-tests (small=0.2, medium=0.5, large=0.8) &nbsp;|&nbsp; Eta-squared η² for ANOVA &nbsp;|&nbsp; Rank-biserial r for Mann–Whitney. A p-value alone does not indicate practical significance.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bonferroni -->
+    <div class="bonf-box">
+      <span class="bonf-icon">⚠</span>
+      <div>
+        <div class="bonf-title">Bonferroni Correction — Required for this study</div>
+        <div class="bonf-text">Because you are testing multiple hypotheses on the same sample, the risk of a Type I error (false positive) inflates with each test. The Bonferroni correction adjusts the significance threshold by dividing α by the number of tests. With 13 corrected hypotheses across all three levels:</div>
+        <div class="bonf-formula">Adjusted α = 0.05 ÷ 13 = 0.0038</div>
+        <div class="bonf-text" style="margin-top:8px">Each individual test must reach p &lt; 0.0038 to be considered statistically significant at the study-wide α = 0.05 level.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════ SECTION 5 ══════════════════════════════ -->
+<section id="summary" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Complete Summary Table</h2>
+    </div>
+
+    <div class="card" style="padding:0;overflow:hidden">
+      <table class="summary-table">
+        <thead>
+          <tr>
+            <th>Hypothesis</th>
+            <th>Original mistake(s)</th>
+            <th>IV</th>
+            <th>DV (operationalised)</th>
+            <th>Statistical test</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>H1 (Main)</strong></td>
+            <td>Vague DV; no timeframe; no H0</td>
+            <td>Instructional method</td>
+            <td>Post-test score (%)</td>
+            <td>Independent t-test; ANCOVA</td>
+          </tr>
+          <tr>
+            <td><strong>H1a</strong></td>
+            <td>Vague DV; no timeframe</td>
+            <td>Instructional method</td>
+            <td>Post-test score (%)</td>
+            <td>Independent t-test</td>
+          </tr>
+          <tr>
+            <td><strong>H1b</strong></td>
+            <td>Unmeasured DV; mechanism in statement; no comparison group</td>
+            <td>Instructional method</td>
+            <td>SEI score (validated)</td>
+            <td>t-test or Mann–Whitney U</td>
+          </tr>
+          <tr>
+            <td><strong>H1c-i</strong></td>
+            <td rowspan="2" style="vertical-align:middle">2 DVs; both unmeasured; vague timeframe</td>
+            <td>Instructional method</td>
+            <td>MSLQ self-regulation score</td>
+            <td>Mixed ANOVA</td>
+          </tr>
+          <tr>
+            <td><strong>H1c-ii</strong></td>
+            <td>Instructional method</td>
+            <td>LAP autonomy score</td>
+            <td>Independent t-test</td>
+          </tr>
+          <tr>
+            <td><strong>H1d</strong></td>
+            <td>Gap undefined; competency not categorised</td>
+            <td>Method × Baseline group</td>
+            <td>Post-test score (%)</td>
+            <td>Two-way ANOVA</td>
+          </tr>
+          <tr>
+            <td><strong>IT-1a</strong></td>
+            <td rowspan="2" style="vertical-align:middle">2 DVs; undefined DVs; no comparison group; no timeframe</td>
+            <td>Instructional method</td>
+            <td>Task accuracy (% correct)</td>
+            <td>Independent t-test</td>
+          </tr>
+          <tr>
+            <td><strong>IT-1b</strong></td>
+            <td>Instructional method</td>
+            <td>Time-on-task (minutes)</td>
+            <td>Independent t-test</td>
+          </tr>
+          <tr>
+            <td><strong>IT-2a</strong></td>
+            <td rowspan="2" style="vertical-align:middle">2 DVs; 2 IVs in IF; undefined DVs; no comparison or timeframe</td>
+            <td>Instructional method</td>
+            <td>IMI motivation score</td>
+            <td>Independent t-test</td>
+          </tr>
+          <tr>
+            <td><strong>IT-2b</strong></td>
+            <td>Instructional method</td>
+            <td>Task completion rate (%)</td>
+            <td>t-test or Mann–Whitney U</td>
+          </tr>
+          <tr>
+            <td><strong>IT-3a</strong></td>
+            <td rowspan="2" style="vertical-align:middle">2 DVs; no comparison group; no timeframe</td>
+            <td>Instructional method</td>
+            <td>SSS satisfaction score</td>
+            <td>Independent t-test</td>
+          </tr>
+          <tr>
+            <td><strong>IT-3b</strong></td>
+            <td>Instructional method</td>
+            <td>GSE self-efficacy score</td>
+            <td>Mixed ANOVA + Paired t-test</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pattern box -->
+    <div class="card" style="background:var(--bg2);">
+      <div class="badge b-purple">Recurring mistakes — master pattern</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px">
+        <div style="font-size:13.5px;color:var(--ink2);display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:var(--radius);padding:12px 14px;border:1px solid var(--border)">
+          <span style="color:var(--red);font-size:15px;flex-shrink:0">✕</span>
+          <span><strong>Two DVs in one hypothesis</strong> — appeared in all 3 if–then and 1 sub-hypothesis. The one DV rule is absolute.</span>
+        </div>
+        <div style="font-size:13.5px;color:var(--ink2);display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:var(--radius);padding:12px 14px;border:1px solid var(--border)">
+          <span style="color:var(--red);font-size:15px;flex-shrink:0">✕</span>
+          <span><strong>Undefined DVs</strong> — every hypothesis. A construct name is not a measurement. Always name the instrument and unit.</span>
+        </div>
+        <div style="font-size:13.5px;color:var(--ink2);display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:var(--radius);padding:12px 14px;border:1px solid var(--border)">
+          <span style="color:var(--red);font-size:15px;flex-shrink:0">✕</span>
+          <span><strong>No comparison group</strong> — every if–then hypothesis. Both conditions must always be named explicitly.</span>
+        </div>
+        <div style="font-size:13.5px;color:var(--ink2);display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:var(--radius);padding:12px 14px;border:1px solid var(--border)">
+          <span style="color:var(--red);font-size:15px;flex-shrink:0">✕</span>
+          <span><strong>No timeframe</strong> — nearly every hypothesis. Without a measurement point, study design and statistical test cannot be determined.</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <strong>Hypothesis Framework · Agentic AI in Personalized Education</strong><br>
+  Generated for academic research methods instruction · All statistical tests are indicative and subject to assumption checking
+</footer>
+
+</body>
+</html>
